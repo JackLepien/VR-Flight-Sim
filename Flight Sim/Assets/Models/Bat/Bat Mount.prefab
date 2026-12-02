@@ -10,6 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 5950550439164874461}
   - component: {fileID: 7664736140462081628}
+  - component: {fileID: 4417302985521774093}
+  - component: {fileID: 2290465613047338159}
   m_Layer: 0
   m_Name: Bat Mount
   m_TagString: Untagged
@@ -47,6 +49,45 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BatRiderMount
   m_RiderView: {fileID: 0}
   m_SeatOffset: {x: 0, y: -0.1, z: 0.3875}
+--- !u!136 &4417302985521774093
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6956462909017348575}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.6
+  m_Height: 1.55
+  m_Direction: 2
+  m_Center: {x: 0, y: -0.45, z: 0.025}
+--- !u!114 &2290465613047338159
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6956462909017348575}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45920b849f104af5b03cc6b0a332301d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BatCollision
+  m_CollisionLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_SkinWidth: 0.05
 --- !u!1001 &7072968505378593976
 PrefabInstance:
   m_ObjectHideFlags: 0

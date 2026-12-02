@@ -6553,6 +6553,7 @@ GameObject:
   - component: {fileID: 1866476242}
   - component: {fileID: 1866476244}
   - component: {fileID: 1866476243}
+  - component: {fileID: 1264588286}
   m_Layer: 0
   m_Name: BridgeRight (1)
   m_TagString: Untagged
@@ -6560,6 +6561,28 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!64 &1264588286
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1866476241}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -9049805878881075578, guid: 86c47792566e77f48ae255f3bb88cff6, type: 3}
 --- !u!4 &1866476242
 Transform:
   m_ObjectHideFlags: 0

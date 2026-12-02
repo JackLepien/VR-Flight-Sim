@@ -125,6 +125,7 @@ public class TiltController : MonoBehaviour
     double m_ResumeMovementTime;
     RecalibrationOverlay m_RecalibrationOverlay;
     HelicopterControlReceiver m_ServerInput;
+    BatCollision m_Collision;
     float m_Pitch; // current applied tilt, degrees (positive = nose down)
     float m_Roll;  // current applied tilt, degrees (positive = bank right)
 
@@ -132,6 +133,7 @@ public class TiltController : MonoBehaviour
     {
         if (m_Origin == null)
             m_Origin = GetComponent<XROrigin>();
+        m_Collision = GetComponentInChildren<BatCollision>(true);
     }
 
     void OnEnable()
@@ -220,7 +222,14 @@ public class TiltController : MonoBehaviour
             float verticalSpeed = useServer ? m_ClimbSpeed : m_VRVerticalSpeed;
             var horizontalInput = right * input.x + forward * input.z;
             FlightVelocity = horizontalInput * m_MaxSpeed + Vector3.up * (input.y * verticalSpeed);
-            transform.position += FlightVelocity * Time.deltaTime;
+            var delta = FlightVelocity * Time.deltaTime;
+            if (m_Collision != null && Time.deltaTime > 0f)
+            {
+                // Stop at and slide along the environment; report the speed actually flown.
+                delta = m_Collision.ResolveMove(delta);
+                FlightVelocity = delta / Time.deltaTime;
+            }
+            transform.position += delta;
 
             float horizontalFractionSquared = m_MaxSpeed != 0f ? horizontalInput.sqrMagnitude : 0f;
             float verticalFraction = verticalSpeed != 0f ? input.y : 0f;
