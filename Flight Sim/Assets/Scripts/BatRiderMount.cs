@@ -8,7 +8,7 @@ public sealed class BatRiderMount : MonoBehaviour
 
     [SerializeField] Transform m_RiderView;
     [Tooltip("Seat position relative to the headset in the flight rig's axes.")]
-    [SerializeField] Vector3 m_SeatOffset = new Vector3(0f, -1.35f, 0.25f);
+    [SerializeField] Vector3 m_SeatOffset = new Vector3(0f, -0.1f, 0.3875f);
 
     TiltController m_FlightController;
     Animator m_WingAnimator;

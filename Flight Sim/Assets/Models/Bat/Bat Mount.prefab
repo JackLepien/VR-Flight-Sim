@@ -46,7 +46,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BatRiderMount
   m_RiderView: {fileID: 0}
-  m_SeatOffset: {x: 0, y: -1.35, z: 0.25}
+  m_SeatOffset: {x: 0, y: -0.1, z: 0.3875}
 --- !u!1001 &7072968505378593976
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -17,6 +17,16 @@ public sealed class FlightInstrumentPanel : MonoBehaviour
     [Tooltip("Scene elevation in meters where the altimeter reads zero.")]
     [SerializeField] float m_AltitudeFloor;
 
+    [Header("Saddle Panel")]
+    [Tooltip("Transform the instruments are mounted to. If empty, the Saddle under the rig's Bat Mount is used.")]
+    [SerializeField] Transform m_PanelMount;
+    [Tooltip("Instrument face position in the mount's local space, just in front of the panel surface.")]
+    [SerializeField] Vector3 m_PanelLocalPosition = new Vector3(-0.0979f, 2.3922f, 1.8045f);
+    [Tooltip("Instrument face rotation in the mount's local space, matching the panel's tilt toward the rider.")]
+    [SerializeField] Vector3 m_PanelLocalEuler = new Vector3(57.25f, 1.7f, 2.06f);
+    [Tooltip("Mount-local meters per canvas unit.")]
+    [SerializeField] float m_PanelUnitScale = 0.00265f;
+
     TiltController m_FlightController;
     Transform m_View;
     Material m_OverlayMaterial;
@@ -42,18 +52,37 @@ public sealed class FlightInstrumentPanel : MonoBehaviour
 
         m_View = origin.Camera.transform;
         var panel = (RectTransform)transform;
-        panel.SetParent(m_View, false);
-        panel.localPosition = new Vector3(-0.35f, 0.12f, 1.25f);
-        panel.localRotation = Quaternion.identity;
-        panel.localScale = Vector3.one * 0.00145f;
         panel.pivot = new Vector2(0.5f, 0.5f);
-        panel.sizeDelta = new Vector2(340f, 350f);
+        // Speed and altitude gauges sit side by side, each with its readout underneath.
+        panel.sizeDelta = new Vector2(360f, 200f);
+
+        if (m_PanelMount == null)
+            m_PanelMount = FindSaddle();
+
+        bool mounted = m_PanelMount != null;
+        if (mounted)
+        {
+            panel.SetParent(m_PanelMount, false);
+            panel.localPosition = m_PanelLocalPosition;
+            panel.localRotation = Quaternion.Euler(m_PanelLocalEuler);
+            panel.localScale = Vector3.one * m_PanelUnitScale;
+        }
+        else
+        {
+            Debug.LogWarning("No saddle panel found; showing the flight instruments as a headset HUD instead.", this);
+            panel.SetParent(m_View, false);
+            panel.localPosition = new Vector3(-0.35f, 0.12f, 1.25f);
+            panel.localRotation = Quaternion.identity;
+            panel.localScale = Vector3.one * 0.00145f;
+        }
 
         var font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
         m_SpeedReadout = CreateReadout("Speed readout", m_SpeedNeedle, font);
         m_AltitudeReadout = CreateReadout("Altitude readout", m_AltitudeNeedle, font);
 
-        if (m_OverlayShader != null)
+        // On the physical panel the instruments are depth-tested like the rest of the cockpit.
+        // The always-on-top overlay is only needed when they float in front of the headset.
+        if (!mounted && m_OverlayShader != null)
             m_OverlayMaterial = new Material(m_OverlayShader);
 
         foreach (var graphic in GetComponentsInChildren<Graphic>())
@@ -98,6 +127,12 @@ public sealed class FlightInstrumentPanel : MonoBehaviour
 
     void OnDestroy() => Destroy(m_OverlayMaterial);
 
+    Transform FindSaddle()
+    {
+        var mount = m_FlightRig.GetComponentInChildren<BatRiderMount>(true);
+        return mount != null ? mount.transform.Find("Saddle") : null;
+    }
+
     Text CreateReadout(string name, RectTransform needle, Font font)
     {
         var readout = new GameObject(name, typeof(RectTransform), typeof(Text), typeof(Shadow));
@@ -107,12 +142,12 @@ public sealed class FlightInstrumentPanel : MonoBehaviour
         var rect = label.rectTransform;
         rect.SetParent(transform, false);
         rect.anchorMin = rect.anchorMax = new Vector2(0f, 1f);
-        rect.pivot = new Vector2(0f, 0.5f);
-        rect.anchoredPosition = new Vector2(191f, needle.anchoredPosition.y);
-        rect.sizeDelta = new Vector2(145f, 36f);
+        rect.pivot = new Vector2(0.5f, 0.5f);
+        rect.anchoredPosition = new Vector2(needle.anchoredPosition.x, -175f);
+        rect.sizeDelta = new Vector2(170f, 36f);
         label.font = font;
         label.fontSize = 26;
-        label.alignment = TextAnchor.MiddleLeft;
+        label.alignment = TextAnchor.MiddleCenter;
         label.color = Color.white;
 
         var shadow = readout.GetComponent<Shadow>();
