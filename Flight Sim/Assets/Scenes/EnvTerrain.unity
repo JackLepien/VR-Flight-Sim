@@ -1461,6 +1461,33 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 2.75
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!54 &526086451
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 526086447}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 0
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 2
 --- !u!1001 &586375221
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4571,15 +4598,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1703620260817971762, guid: 6207c5f8e6f091b42ba5ff48eaaba9a2, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.92387956
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1703620260817971762, guid: 6207c5f8e6f091b42ba5ff48eaaba9a2, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.38268343
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1703620260817971762, guid: 6207c5f8e6f091b42ba5ff48eaaba9a2, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 45
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3341638699729043459, guid: 6207c5f8e6f091b42ba5ff48eaaba9a2, type: 3}
       propertyPath: far clip plane
@@ -4664,6 +4691,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2718680667422063920, guid: 6207c5f8e6f091b42ba5ff48eaaba9a2, type: 3}
       insertIndex: -1
       addedObject: {fileID: 526086450}
+    - targetCorrespondingSourceObject: {fileID: 2718680667422063920, guid: 6207c5f8e6f091b42ba5ff48eaaba9a2, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 526086451}
   m_SourcePrefab: {fileID: 100100000, guid: 6207c5f8e6f091b42ba5ff48eaaba9a2, type: 3}
 --- !u!4 &1510942976 stripped
 Transform:
